@@ -4,6 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Claudio Butassi · Analista de Datos & Business Intelligence</title>
+<meta name="description" content="Analista de datos y BI: dashboards, pipelines ETL y analítica operativa en energía, minería y logística. Power BI, SQL, Python. Ciudadano italiano (UE). Río Grande, Tierra del Fuego.">
+<link rel="canonical" href="https://cjbutassi-datar.vercel.app/">
+<meta name="theme-color" content="#040608">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Claudio Butassi">
+<meta property="og:title" content="Claudio Butassi · Analista de Datos & Business Intelligence">
+<meta property="og:description" content="Dashboards, pipelines ETL y analítica operativa en energía, minería y logística. 9 proyectos en vivo.">
+<meta property="og:url" content="https://cjbutassi-datar.vercel.app/">
+<meta property="og:image" content="https://cjbutassi-datar.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudio Butassi · Analista de Datos & Business Intelligence">
+<meta name="twitter:description" content="Dashboards, pipelines ETL y analítica operativa en energía, minería y logística.">
+<meta name="twitter:image" content="https://cjbutassi-datar.vercel.app/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -783,6 +800,17 @@ section { position: relative; z-index: 1; padding: 100px 40px; }
   text-align: right;
 }
 
+.skill-proof {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--green);
+  line-height: 1.6;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.3px;
+}
+.skill-proof::before { content: "USADO EN · "; color: var(--muted); }
+
 /* LIVE CHART */
 .chart-section { padding: 100px 40px; }
 
@@ -948,7 +976,7 @@ footer {
   <div class="tb-logo">CLAUDIO BUTASSI</div>
   <div class="tb-nav">
     <a href="#proyectos" class="tb-link">Proyectos</a>
-    <a href="#skills" class="tb-link">Skills</a>
+    <a href="#skills" class="tb-link">Stack</a>
     <a href="#contacto" class="tb-link">Contacto</a>
   </div>
   <a href="#contacto" class="tb-cta">Contratar →</a>
@@ -1106,7 +1134,7 @@ footer {
       </div>
       <span class="proj-icon">🌾</span>
       <div class="proj-name">ARGO — INTELIGENCIA AGRÍCOLA</div>
-      <div class="proj-desc">Dashboard de inteligencia agropecuaria en tiempo real. Precios CBOT, scoring Monte Carlo, rutas logísticas a puertos exportadores y SITREP ejecutivo.</div>
+      <div class="proj-desc">Dashboard de inteligencia agropecuaria en tiempo real. Precios CBOT, scoring Monte Carlo, rutas logísticas a puertos exportadores y SITREP ejecutivo. <em style="color:var(--muted)">Hosting gratuito: puede tardar unos segundos en iniciar.</em></div>
       <div class="proj-tags">
         <span class="proj-tag">Python</span>
         <span class="proj-tag">Plotly Dash</span>
@@ -1259,43 +1287,37 @@ footer {
       <div class="skill-icon">🌐</div>
       <div class="skill-name">HTML / CSS / JS</div>
       <div class="skill-desc">Interfaces funcionales, responsivas y rápidas. Sin frameworks innecesarios.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="--w:0.95" data-pct="95"></div></div>
-      <div class="skill-pct">95%</div>
+      <div class="skill-proof">Dashboards de Vaca Muerta, GreenEdge, Gestión Hídrica y SOSTÉN</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">🐍</div>
       <div class="skill-name">Python / Flask</div>
       <div class="skill-desc">APIs REST, automatización de procesos, manejo de datos con pandas.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-pct="80"></div></div>
-      <div class="skill-pct">80%</div>
+      <div class="skill-proof">ETL y APIs en Vaca Muerta, Permian, ARGO y Flota Predictiva</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">🗄️</div>
       <div class="skill-name">SQL / PostgreSQL</div>
       <div class="skill-desc">Diseño de bases de datos relacionales, consultas optimizadas y migraciones.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-pct="78"></div></div>
-      <div class="skill-pct">78%</div>
+      <div class="skill-proof">SOSTÉN y Flota Predictiva</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">📈</div>
       <div class="skill-name">Power BI / DAX</div>
       <div class="skill-desc">Modelado dimensional, medidas DAX y tableros para decisiones ejecutivas.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-pct="75"></div></div>
-      <div class="skill-pct">75%</div>
+      <div class="skill-proof">Modelo estrella y catálogo de medidas DAX</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">▲</div>
-      <div class="skill-name">Vercel / CI-CD</div>
+      <div class="skill-name">Deploy / CI-CD</div>
       <div class="skill-desc">Deploy automático, dominios custom y gestión de proyectos en producción.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-pct="85"></div></div>
-      <div class="skill-pct">85%</div>
+      <div class="skill-proof">GitHub Actions (refresco semanal de Vaca Muerta) · Vercel · Netlify · Render</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">📊</div>
       <div class="skill-name">Data Viz</div>
       <div class="skill-desc">Chart.js, D3.js y Altair para dashboards interactivos y reportes ejecutivos.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" data-pct="82"></div></div>
-      <div class="skill-pct">82%</div>
+      <div class="skill-proof">Chart.js, Plotly y Dash en Vaca Muerta, Permian y ARGO</div>
     </div>
   </div>
 </section>
@@ -1334,7 +1356,7 @@ footer {
   <div class="footer-left">© 2026 · CLAUDIO BUTASSI · ALL RIGHTS RESERVED</div>
   <div class="footer-right">
     <a href="#proyectos">Proyectos</a>
-    <a href="#skills">Skills</a>
+    <a href="#skills">Stack</a>
     <a href="#contacto">Contacto</a>
   </div>
 </footer>
