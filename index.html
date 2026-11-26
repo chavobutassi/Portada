@@ -330,6 +330,23 @@ body::before {
 
 .tb-link:hover { color: var(--green); }
 
+.lang-toggle {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: transparent;
+  color: var(--muted2);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 2px;
+  cursor: none;
+  letter-spacing: 1.5px;
+  margin-left: auto;
+  margin-right: 12px;
+  transition: all 0.2s;
+}
+.lang-toggle:hover { color: var(--green); border-color: var(--border2); }
+html[lang="en"] .skill-proof::before { content: "USED IN · "; }
+
 .tb-cta {
   font-family: var(--mono);
   font-size: 11px;
@@ -975,28 +992,29 @@ footer {
 <nav class="topbar">
   <div class="tb-logo">CLAUDIO BUTASSI</div>
   <div class="tb-nav">
-    <a href="#proyectos" class="tb-link">Proyectos</a>
-    <a href="#skills" class="tb-link">Stack</a>
-    <a href="#contacto" class="tb-link">Contacto</a>
+    <a href="#proyectos" class="tb-link" data-i18n="nav_projects">Proyectos</a>
+    <a href="#skills" class="tb-link" data-i18n="nav_stack">Stack</a>
+    <a href="#contacto" class="tb-link" data-i18n="nav_contact">Contacto</a>
   </div>
-  <a href="#contacto" class="tb-cta">Contratar →</a>
+  <button type="button" class="lang-toggle" id="langToggle" aria-label="Cambiar idioma / Change language">EN</button>
+  <a href="#contacto" class="tb-cta" data-i18n="nav_cta">Contratar →</a>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-content">
-    <div class="hero-tag">Disponible para proyectos · 2026</div>
+    <div class="hero-tag" data-i18n="hero_tag">Disponible para proyectos · 2026</div>
     <h1 class="hero-name">
       <span class="dim">DATA</span><br>
       <span class="accent">ANALYST</span><br>
       <span class="dim">&amp; BI</span>
     </h1>
-    <div class="hero-role">Claudio Butassi · Tierra del Fuego, AR</div>
-    <p class="hero-desc">Convierto datos operativos en dashboards y decisiones: pipelines ETL, modelado dimensional y KPIs con SQL, Power BI, Python y DAX. Ciudadano italiano — autorización de trabajo en toda la UE.</p>
+    <div class="hero-role" data-i18n="hero_role">Claudio Butassi · Tierra del Fuego, AR</div>
+    <p class="hero-desc" data-i18n="hero_desc">Convierto datos operativos en dashboards y decisiones: pipelines ETL, modelado dimensional y KPIs con SQL, Power BI, Python y DAX. Ciudadano italiano — autorización de trabajo en toda la UE.</p>
     <div class="hero-actions">
-      <a href="#proyectos" class="btn-primary">Ver proyectos ↓</a>
-      <a href="CV_Claudio_Butassi.pdf" target="_blank" class="btn-secondary">Descargar CV ↓</a>
-      <a href="#contacto" class="btn-secondary">Contacto →</a>
+      <a href="#proyectos" class="btn-primary" data-i18n="btn_projects">Ver proyectos ↓</a>
+      <a href="CV_Claudio_Butassi.pdf" target="_blank" class="btn-secondary" data-i18n="btn_cv">Descargar CV ↓</a>
+      <a href="#contacto" class="btn-secondary" data-i18n="btn_contact">Contacto →</a>
     </div>
   </div>
 
@@ -1023,15 +1041,15 @@ footer {
     <circle cx="300" cy="100" r="4" fill="#00c896"/>
     <circle cx="420" cy="60" r="5" fill="#00ff9d"/>
     <!-- labels -->
-    <text x="16" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)">ENE</text>
+    <text x="16" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)" data-i18n="m1">ENE</text>
     <text x="96" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)">FEB</text>
     <text x="196" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)">MAR</text>
-    <text x="296" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)">ABR</text>
+    <text x="296" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)" data-i18n="m4">ABR</text>
     <text x="396" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)">MAY</text>
     <text x="490" y="298" font-family="IBM Plex Mono" font-size="9" fill="rgba(0,200,150,0.4)">JUN</text>
     <!-- header -->
     <rect width="520" height="36" fill="#111820" rx="4"/>
-    <text x="16" y="23" font-family="IBM Plex Mono" font-size="10" fill="rgba(0,200,150,0.6)">PIPELINE_DE_DATOS · LIVE</text>
+    <text x="16" y="23" font-family="IBM Plex Mono" font-size="10" fill="rgba(0,200,150,0.6)" data-i18n="svg_title">PIPELINE_DE_DATOS · LIVE</text>
     <circle cx="496" cy="18" r="4" fill="#00c896">
       <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
     </circle>
@@ -1053,24 +1071,24 @@ footer {
 <div class="stats-section">
   <div class="stats-grid">
     <div class="stat-block reveal">
-      <div class="stat-label">Proyectos de datos</div>
+      <div class="stat-label" data-i18n="st1_l">Proyectos de datos</div>
       <div class="stat-num"><span class="count" data-target="9">9</span></div>
-      <div class="stat-sub">Dashboards y pipelines en producción, deployados con CI/CD.</div>
+      <div class="stat-sub" data-i18n="st1_s">Dashboards y pipelines en producción, deployados con CI/CD.</div>
     </div>
     <div class="stat-block reveal">
-      <div class="stat-label">Años en BI y analítica</div>
+      <div class="stat-label" data-i18n="st2_l">Años en BI y analítica</div>
       <div class="stat-num"><span class="count" data-target="4">4</span><span class="stat-unit">+</span></div>
-      <div class="stat-sub">Soluciones de BI en energía, defensa y logística.</div>
+      <div class="stat-sub" data-i18n="st2_s">Soluciones de BI en energía, defensa y logística.</div>
     </div>
     <div class="stat-block reveal">
-      <div class="stat-label">Registros procesados</div>
+      <div class="stat-label" data-i18n="st3_l">Registros procesados</div>
       <div class="stat-num"><span class="count" data-target="500">500</span><span class="stat-unit">K+</span></div>
-      <div class="stat-sub">Modelado dimensional con calidad y trazabilidad de datos.</div>
+      <div class="stat-sub" data-i18n="st3_s">Modelado dimensional con calidad y trazabilidad de datos.</div>
     </div>
     <div class="stat-block reveal">
-      <div class="stat-label">Autorización de trabajo</div>
+      <div class="stat-label" data-i18n="st4_l">Autorización de trabajo</div>
       <div class="stat-num"><span class="stat-unit" style="font-size:0.5em">🇮🇹🇪🇺</span></div>
-      <div class="stat-sub">Ciudadano italiano · plena autorización en la UE.</div>
+      <div class="stat-sub" data-i18n="st4_s">Ciudadano italiano · plena autorización en la UE.</div>
     </div>
   </div>
 </div>
@@ -1078,9 +1096,9 @@ footer {
 <!-- PROJECTS -->
 <section id="proyectos">
   <div class="reveal">
-    <div class="section-tag">Portafolio</div>
-    <h2 class="section-title">PROYECTOS DE <span class="accent">DATOS</span></h2>
-    <p class="section-sub">Dashboards, pipelines ETL y analítica end-to-end. Cada proyecto transforma datos en decisiones.</p>
+    <div class="section-tag" data-i18n="pj_tag">Portafolio</div>
+    <h2 class="section-title" data-i18n="pj_title">PROYECTOS DE <span class="accent">DATOS</span></h2>
+    <p class="section-sub" data-i18n="pj_sub">Dashboards, pipelines ETL y analítica end-to-end. Cada proyecto transforma datos en decisiones.</p>
   </div>
 
   <div class="projects-grid reveal">
@@ -1092,7 +1110,7 @@ footer {
       </div>
       <span class="proj-icon">🛢️</span>
       <div class="proj-name">VACA MUERTA ANALYTICS</div>
-      <div class="proj-desc">Dashboard interactivo de producción de petróleo y gas de la cuenca Vaca Muerta. ETL automatizado desde la Secretaría de Energía, visualizaciones con Chart.js y CI/CD vía GitHub Actions.</div>
+      <div class="proj-desc" data-i18n="pd1">Dashboard interactivo de producción de petróleo y gas de la cuenca Vaca Muerta. ETL automatizado desde la Secretaría de Energía, visualizaciones con Chart.js y CI/CD vía GitHub Actions.</div>
       <div class="proj-tags">
         <span class="proj-tag">Python</span>
         <span class="proj-tag">ETL</span>
@@ -1113,7 +1131,7 @@ footer {
       </div>
       <span class="proj-icon">🇺🇸</span>
       <div class="proj-name">PERMIAN BASIN ANALYTICS</div>
-      <div class="proj-desc">Briefing de producción de la cuenca Permian (Texas / Nuevo México), la mayor fuente de crudo de EE.UU. (~49%). ETL directo desde la API v2 de la EIA, con series de eficiencia rig-vs-producción, declinación de pozos e inventario DUC. Gemelo estadounidense del proyecto Vaca Muerta.</div>
+      <div class="proj-desc" data-i18n="pd2">Briefing de producción de la cuenca Permian (Texas / Nuevo México), la mayor fuente de crudo de EE.UU. (~49%). ETL directo desde la API v2 de la EIA, con series de eficiencia rig-vs-producción, declinación de pozos e inventario DUC. Gemelo estadounidense del proyecto Vaca Muerta.</div>
       <div class="proj-tags">
         <span class="proj-tag">Python</span>
         <span class="proj-tag">ETL</span>
@@ -1134,7 +1152,7 @@ footer {
       </div>
       <span class="proj-icon">🌾</span>
       <div class="proj-name">ARGO — INTELIGENCIA AGRÍCOLA</div>
-      <div class="proj-desc">Dashboard de inteligencia agropecuaria en tiempo real. Precios CBOT, scoring Monte Carlo, rutas logísticas a puertos exportadores y SITREP ejecutivo. <em style="color:var(--muted)">Hosting gratuito: puede tardar unos segundos en iniciar.</em></div>
+      <div class="proj-desc" data-i18n="pd3">Dashboard de inteligencia agropecuaria en tiempo real. Precios CBOT, scoring Monte Carlo, rutas logísticas a puertos exportadores y SITREP ejecutivo. <em style="color:var(--muted)">Hosting gratuito: puede tardar unos segundos en iniciar.</em></div>
       <div class="proj-tags">
         <span class="proj-tag">Python</span>
         <span class="proj-tag">Plotly Dash</span>
@@ -1155,7 +1173,7 @@ footer {
       </div>
       <span class="proj-icon">📊</span>
       <div class="proj-name">GREENEDGE — META ADS</div>
-      <div class="proj-desc">Caso de estudio de campañas publicitarias en Facebook/Meta. ETL con Python, base de datos SQLite y dashboard HTML con análisis de CTR, ROAS y conversiones por segmento.</div>
+      <div class="proj-desc" data-i18n="pd4">Caso de estudio de campañas publicitarias en Facebook/Meta. ETL con Python, base de datos SQLite y dashboard HTML con análisis de CTR, ROAS y conversiones por segmento.</div>
       <div class="proj-tags">
         <span class="proj-tag">Python</span>
         <span class="proj-tag">SQLite</span>
@@ -1176,7 +1194,7 @@ footer {
       </div>
       <span class="proj-icon">💧</span>
       <div class="proj-name">GESTIÓN HÍDRICA — SITIO MINERO</div>
-      <div class="proj-desc">Sistema de balance y monitoreo hídrico de sitio minero. Balance según estándar ICMM, control de freeboard del depósito de relaves (GISTM), detección de desviaciones de calidad y análisis ejecutivo orientado a la toma de decisiones.</div>
+      <div class="proj-desc" data-i18n="pd5">Sistema de balance y monitoreo hídrico de sitio minero. Balance según estándar ICMM, control de freeboard del depósito de relaves (GISTM), detección de desviaciones de calidad y análisis ejecutivo orientado a la toma de decisiones.</div>
       <div class="proj-tags">
         <span class="proj-tag">Python</span>
         <span class="proj-tag">ETL</span>
@@ -1197,7 +1215,7 @@ footer {
       </div>
       <span class="proj-icon">⛽</span>
       <div class="proj-name">SOSTÉN — LOGÍSTICA DE CAMPO</div>
-      <div class="proj-desc">Monitor de sostenimiento de operaciones de campo: días de cobertura por frente e insumo, capacidad de reposición de flota, riesgo de ruta por clima y acciones priorizadas. Escenario ficticio calibrado con datos públicos de fractura de Vaca Muerta.</div>
+      <div class="proj-desc" data-i18n="pd6">Monitor de sostenimiento de operaciones de campo: días de cobertura por frente e insumo, capacidad de reposición de flota, riesgo de ruta por clima y acciones priorizadas. Escenario ficticio calibrado con datos públicos de fractura de Vaca Muerta.</div>
       <div class="proj-tags">
         <span class="proj-tag">PostgreSQL</span>
         <span class="proj-tag">FastAPI</span>
@@ -1217,7 +1235,7 @@ footer {
       </div>
       <span class="proj-icon">🚚</span>
       <div class="proj-name">FLOTA PREDICTIVA</div>
-      <div class="proj-desc">Base de datos y aplicación web para gestionar una flota y anticipar su mantenimiento: 20 tablas, 6 vistas y 6 triggers que hacen cumplir las reglas del negocio, generador de datos sintéticos y tests. Demo en vivo con entrada de visitante (solo lectura).</div>
+      <div class="proj-desc" data-i18n="pd7">Base de datos y aplicación web para gestionar una flota y anticipar su mantenimiento: 20 tablas, 6 vistas y 6 triggers que hacen cumplir las reglas del negocio, generador de datos sintéticos y tests. Demo en vivo con entrada de visitante (solo lectura).</div>
       <div class="proj-tags">
         <span class="proj-tag">PostgreSQL</span>
         <span class="proj-tag">SQL</span>
@@ -1237,7 +1255,7 @@ footer {
       </div>
       <span class="proj-icon">📋</span>
       <div class="proj-name">FIELD OPS READINESS · EXCEL</div>
-      <div class="proj-desc">Versión en Excel del estándar de readiness operativo: cinco tablas planas y un índice semanal de preparación (cobertura, certificaciones, tiempos de respuesta, backlog), con datos simulados y protocolo de piloto de 90 días. Pensado para equipos que trabajan en planilla; la versión web interactiva es el toolkit Operational Templates.</div>
+      <div class="proj-desc" data-i18n="pd8">Versión en Excel del estándar de readiness operativo: cinco tablas planas y un índice semanal de preparación (cobertura, certificaciones, tiempos de respuesta, backlog), con datos simulados y protocolo de piloto de 90 días. Pensado para equipos que trabajan en planilla; la versión web interactiva es el toolkit Operational Templates.</div>
       <div class="proj-tags">
         <span class="proj-tag">Excel</span>
         <span class="proj-tag">KPIs</span>
@@ -1257,7 +1275,7 @@ footer {
       </div>
       <span class="proj-icon">🧰</span>
       <div class="proj-name">OPERATIONAL TEMPLATES · WEB</div>
-      <div class="proj-desc">Toolkit web interactivo de readiness operativo para organizaciones que protegen y operan infraestructura (seguridad privada, agua, transporte, facilities): registro de personal, estructura de activos y órdenes de trabajo, diccionario de indicadores y checklist de validación. Cuatro plantillas reutilizables, con datos de demostración y descargas de esquema.</div>
+      <div class="proj-desc" data-i18n="pd9">Toolkit web interactivo de readiness operativo para organizaciones que protegen y operan infraestructura (seguridad privada, agua, transporte, facilities): registro de personal, estructura de activos y órdenes de trabajo, diccionario de indicadores y checklist de validación. Cuatro plantillas reutilizables, con datos de demostración y descargas de esquema.</div>
       <div class="proj-tags">
         <span class="proj-tag">HTML / JS</span>
         <span class="proj-tag">Data Model</span>
@@ -1277,47 +1295,47 @@ footer {
 <!-- SKILLS -->
 <section id="skills" class="skills-section">
   <div class="reveal">
-    <div class="section-tag">Tecnologías</div>
-    <h2 class="section-title">STACK <span class="accent">TÉCNICO</span></h2>
-    <p class="section-sub">Herramientas con las que construyo soluciones reales para organizaciones reales.</p>
+    <div class="section-tag" data-i18n="sk_tag">Tecnologías</div>
+    <h2 class="section-title" data-i18n="sk_title">STACK <span class="accent">TÉCNICO</span></h2>
+    <p class="section-sub" data-i18n="sk_sub">Herramientas con las que construyo soluciones reales para organizaciones reales.</p>
   </div>
 
   <div class="skills-grid reveal">
     <div class="skill-card">
       <div class="skill-icon">🌐</div>
       <div class="skill-name">HTML / CSS / JS</div>
-      <div class="skill-desc">Interfaces funcionales, responsivas y rápidas. Sin frameworks innecesarios.</div>
-      <div class="skill-proof">Dashboards de Vaca Muerta, GreenEdge, Gestión Hídrica y SOSTÉN</div>
+      <div class="skill-desc" data-i18n="sd1">Interfaces funcionales, responsivas y rápidas. Sin frameworks innecesarios.</div>
+      <div class="skill-proof" data-i18n="sp1">Dashboards de Vaca Muerta, GreenEdge, Gestión Hídrica y SOSTÉN</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">🐍</div>
       <div class="skill-name">Python / Flask</div>
-      <div class="skill-desc">APIs REST, automatización de procesos, manejo de datos con pandas.</div>
-      <div class="skill-proof">ETL y APIs en Vaca Muerta, Permian, ARGO y Flota Predictiva</div>
+      <div class="skill-desc" data-i18n="sd2">APIs REST, automatización de procesos, manejo de datos con pandas.</div>
+      <div class="skill-proof" data-i18n="sp2">ETL y APIs en Vaca Muerta, Permian, ARGO y Flota Predictiva</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">🗄️</div>
       <div class="skill-name">SQL / PostgreSQL</div>
-      <div class="skill-desc">Diseño de bases de datos relacionales, consultas optimizadas y migraciones.</div>
-      <div class="skill-proof">SOSTÉN y Flota Predictiva</div>
+      <div class="skill-desc" data-i18n="sd3">Diseño de bases de datos relacionales, consultas optimizadas y migraciones.</div>
+      <div class="skill-proof" data-i18n="sp3">SOSTÉN y Flota Predictiva</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">📈</div>
       <div class="skill-name">Power BI / DAX</div>
-      <div class="skill-desc">Modelado dimensional, medidas DAX y tableros para decisiones ejecutivas.</div>
-      <div class="skill-proof">Modelo estrella y catálogo de medidas DAX</div>
+      <div class="skill-desc" data-i18n="sd4">Modelado dimensional, medidas DAX y tableros para decisiones ejecutivas.</div>
+      <div class="skill-proof" data-i18n="sp4">Modelo estrella y catálogo de medidas DAX</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">▲</div>
       <div class="skill-name">Deploy / CI-CD</div>
-      <div class="skill-desc">Deploy automático, dominios custom y gestión de proyectos en producción.</div>
-      <div class="skill-proof">GitHub Actions (refresco semanal de Vaca Muerta) · Vercel · Netlify · Render</div>
+      <div class="skill-desc" data-i18n="sd5">Deploy automático, dominios custom y gestión de proyectos en producción.</div>
+      <div class="skill-proof" data-i18n="sp5">GitHub Actions (refresco semanal de Vaca Muerta) · Vercel · Netlify · Render</div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">📊</div>
       <div class="skill-name">Data Viz</div>
-      <div class="skill-desc">Chart.js, D3.js y Altair para dashboards interactivos y reportes ejecutivos.</div>
-      <div class="skill-proof">Chart.js, Plotly y Dash en Vaca Muerta, Permian y ARGO</div>
+      <div class="skill-desc" data-i18n="sd6">Chart.js, D3.js y Altair para dashboards interactivos y reportes ejecutivos.</div>
+      <div class="skill-proof" data-i18n="sp6">Chart.js, Plotly y Dash en Vaca Muerta, Permian y ARGO</div>
     </div>
   </div>
 </section>
@@ -1325,10 +1343,10 @@ footer {
 <!-- CONTACT -->
 <section id="contacto" class="contact-section">
   <div class="contact-left reveal">
-    <div class="section-tag">Contacto</div>
-    <h2 class="section-title">¿TENÉS UN <span class="accent">PROYECTO?</span></h2>
-    <p class="section-sub">Si tu organización necesita convertir sus datos en decisiones —dashboards, reportes, pipelines—, hablemos. Disponible para roles de datos y proyectos freelance, con relocación.</p>
-    <a href="mailto:claudio.butassi@gmail.com" class="btn-primary" style="margin-top:8px">Escribir →</a>
+    <div class="section-tag" data-i18n="ct_tag">Contacto</div>
+    <h2 class="section-title" data-i18n="ct_title">¿TENÉS UN <span class="accent">PROYECTO?</span></h2>
+    <p class="section-sub" data-i18n="ct_sub">Si tu organización necesita convertir sus datos en decisiones —dashboards, reportes, pipelines—, hablemos. Disponible para roles de datos y proyectos freelance, con relocación.</p>
+    <a href="mailto:claudio.butassi@gmail.com" class="btn-primary" style="margin-top:8px" data-i18n="ct_btn">Escribir →</a>
   </div>
 
   <div class="contact-terminal reveal">
@@ -1340,12 +1358,12 @@ footer {
     </div>
     <div class="ct-body">
       <div class="ct-line"><span class="ct-comment">{</span></div>
-      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key">"nombre"</span>: <span class="ct-val">"Claudio Butassi"</span>,</div>
-      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key">"rol"</span>: <span class="ct-val">"Data Analyst · BI"</span>,</div>
-      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key">"ubicacion"</span>: <span class="ct-val">"Río Grande, Tierra del Fuego"</span>,</div>
-      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key">"disponible"</span>: <span class="ct-val" style="color:var(--green)">true</span>,</div>
+      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key" data-i18n="j1">"nombre"</span>: <span class="ct-val">"Claudio Butassi"</span>,</div>
+      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key" data-i18n="j2">"rol"</span>: <span class="ct-val">"Data Analyst · BI"</span>,</div>
+      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key" data-i18n="j3">"ubicacion"</span>: <span class="ct-val">"Río Grande, Tierra del Fuego"</span>,</div>
+      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key" data-i18n="j4">"disponible"</span>: <span class="ct-val" style="color:var(--green)">true</span>,</div>
       <div class="ct-line">&nbsp;&nbsp;<span class="ct-key">"email"</span>: <span class="ct-val"><a href="mailto:claudio.butassi@gmail.com">claudio.butassi@gmail.com</a></span>,</div>
-      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key">"especialidad"</span>: <span class="ct-val">"Business Intelligence & Analítica"</span>,</div>
+      <div class="ct-line">&nbsp;&nbsp;<span class="ct-key" data-i18n="j5">"especialidad"</span>: <span class="ct-val" data-i18n="j6">"Business Intelligence & Analítica"</span>,</div>
       <div class="ct-line">&nbsp;&nbsp;<span class="ct-key">"stack"</span>: <span class="ct-val">["SQL","Power BI","Python","DAX"]</span></div>
       <div class="ct-line"><span class="ct-comment">}</span></div>
     </div>
@@ -1355,9 +1373,9 @@ footer {
 <footer>
   <div class="footer-left">© 2026 · CLAUDIO BUTASSI · ALL RIGHTS RESERVED</div>
   <div class="footer-right">
-    <a href="#proyectos">Proyectos</a>
-    <a href="#skills">Stack</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#proyectos" data-i18n="nav_projects">Proyectos</a>
+    <a href="#skills" data-i18n="nav_stack">Stack</a>
+    <a href="#contacto" data-i18n="nav_contact">Contacto</a>
   </div>
 </footer>
 
@@ -1376,29 +1394,85 @@ setInterval(() => {
   ring.style.top = ry-16+'px';
 }, 16);
 
-initApp();
 
 function initApp() {
-  buildTicker();
+  initLang();
   initScrollReveal();
   initCounters();
   initSkillBars();
   initLiveChart();
 }
 
+const I18N_EN = {
+ "nav_projects": "Projects",
+ "nav_stack": "Stack",
+ "nav_contact": "Contact",
+ "nav_cta": "Hire me →",
+ "hero_tag": "Available for projects · 2026",
+ "hero_role": "Claudio Butassi · Tierra del Fuego, Argentina",
+ "hero_desc": "I turn operational data into dashboards and decisions: ETL pipelines, dimensional modeling and KPIs with SQL, Power BI, Python and DAX. Italian citizen — work authorization across the EU.",
+ "btn_projects": "View projects ↓",
+ "btn_cv": "Download CV (Spanish) ↓",
+ "btn_contact": "Contact →",
+ "m1": "JAN",
+ "m4": "APR",
+ "svg_title": "DATA_PIPELINE · LIVE",
+ "st1_l": "Data projects",
+ "st1_s": "Dashboards and pipelines in production, deployed with CI/CD.",
+ "st2_l": "Years in BI & analytics",
+ "st2_s": "BI solutions in energy, defense and logistics.",
+ "st3_l": "Records processed",
+ "st3_s": "Dimensional modeling with data quality and traceability.",
+ "st4_l": "Work authorization",
+ "st4_s": "Italian citizen · full work authorization in the EU.",
+ "pj_tag": "Portfolio",
+ "pj_title": "DATA <span class=\"accent\">PROJECTS</span>",
+ "pj_sub": "Dashboards, ETL pipelines and end-to-end analytics. Each project turns data into decisions.",
+ "pd1": "Interactive dashboard of oil and gas production in the Vaca Muerta basin. Automated ETL from Argentina's Secretariat of Energy, Chart.js visualizations and CI/CD through GitHub Actions.",
+ "pd2": "Production briefing for the Permian Basin (Texas / New Mexico), the largest source of U.S. crude (~49%). ETL straight from the EIA API v2, with rig-vs-output efficiency series, well decline and DUC inventory. The U.S. twin of the Vaca Muerta project.",
+ "pd3": "Real-time agricultural intelligence dashboard. CBOT prices, Monte Carlo scoring, logistics routes to export ports and an executive SITREP. <em style=\"color:var(--muted)\">Free hosting: may take a few seconds to start.</em>",
+ "pd4": "Case study of Facebook/Meta ad campaigns. Python ETL, SQLite database and an HTML dashboard analyzing CTR, ROAS and conversions by segment.",
+ "pd5": "Water balance and monitoring system for a mine site. Balance following the ICMM standard, tailings-facility freeboard control (GISTM), detection of water-quality deviations and an executive analysis geared to decision-making.",
+ "pd6": "Field-operations sustainment monitor: days of coverage per work front and supply, fleet resupply capacity, weather-driven route risk and prioritized actions. Fictional scenario calibrated with public Vaca Muerta fracturing data.",
+ "pd7": "Database and web app to manage a fleet and anticipate its maintenance: 20 tables, 6 views and 6 triggers that enforce business rules, a synthetic-data generator and tests. Live demo with guest access (read-only).",
+ "pd8": "Excel version of the operational-readiness standard: five flat tables and a weekly readiness index (coverage, certifications, response times, backlog), with simulated data and a 90-day pilot protocol. Built for teams that work in spreadsheets; the interactive web version is the Operational Templates toolkit.",
+ "pd9": "Interactive web toolkit for operational readiness, for organizations that protect and run infrastructure (private security, water, transportation, facilities): personnel register, asset structure and work orders, indicator dictionary and validation checklist. Four reusable templates, with demo data and schema downloads.",
+ "sk_tag": "Technologies",
+ "sk_title": "TECH <span class=\"accent\">STACK</span>",
+ "sk_sub": "Tools I use to build real solutions for real organizations.",
+ "sd1": "Functional, responsive and fast interfaces. No unnecessary frameworks.",
+ "sp1": "Vaca Muerta, GreenEdge, Water Management and SOSTÉN dashboards",
+ "sd2": "REST APIs, process automation, data handling with pandas.",
+ "sp2": "ETL and APIs in Vaca Muerta, Permian, ARGO and Flota Predictiva",
+ "sd3": "Relational database design, optimized queries and migrations.",
+ "sp3": "SOSTÉN and Flota Predictiva",
+ "sd4": "Dimensional modeling, DAX measures and dashboards for executive decisions.",
+ "sp4": "Star schema and DAX measures catalog",
+ "sd5": "Automated deploys, custom domains and management of production projects.",
+ "sp5": "GitHub Actions (weekly Vaca Muerta refresh) · Vercel · Netlify · Render",
+ "sd6": "Chart.js, D3.js and Altair for interactive dashboards and executive reports.",
+ "sp6": "Chart.js, Plotly and Dash in Vaca Muerta, Permian and ARGO",
+ "ct_tag": "Contact",
+ "ct_title": "GOT A <span class=\"accent\">PROJECT?</span>",
+ "ct_sub": "If your organization needs to turn its data into decisions —dashboards, reports, pipelines— let's talk. Available for data roles and freelance projects, open to relocation.",
+ "ct_btn": "Write to me →",
+ "j1": "\"name\"",
+ "j2": "\"role\"",
+ "j3": "\"location\"",
+ "j4": "\"available\"",
+ "j5": "\"specialty\"",
+ "j6": "\"Business Intelligence & Analytics\""
+};
+let CUR_LANG = 'es';
+const TICKER_I18N = {
+  es: [['PROYECTOS DE DATOS','{n}',true],['EXPERIENCIA','4+ AÑOS BI',true],['REGISTROS PROCESADOS','500K+',true],['STACK','SQL · POWER BI · PYTHON · DAX',null],['PIPELINES','ETL · CI/CD',null],['DEPLOY','VERCEL · GITHUB PAGES',null],['AUTORIZACIÓN UE','CIUDADANO ITALIANO',true],['UBICACIÓN','RÍO GRANDE · TDF · RELOCACIÓN OK',null],['DISPONIBLE','SÍ',true]],
+  en: [['DATA PROJECTS','{n}',true],['EXPERIENCE','4+ YEARS BI',true],['RECORDS PROCESSED','500K+',true],['STACK','SQL · POWER BI · PYTHON · DAX',null],['PIPELINES','ETL · CI/CD',null],['DEPLOY','VERCEL · GITHUB PAGES',null],['EU WORK AUTH','ITALIAN CITIZEN',true],['LOCATION','RÍO GRANDE · TDF · OPEN TO RELOCATION',null],['AVAILABLE','YES',true]]
+};
+
 // TICKER
 function buildTicker() {
-  const items = [
-    {label:'PROYECTOS DE DATOS', val:'05', up:true},
-    {label:'EXPERIENCIA', val:'4+ AÑOS BI', up:true},
-    {label:'REGISTROS PROCESADOS', val:'500K+', up:true},
-    {label:'STACK', val:'SQL · POWER BI · PYTHON · DAX', up:null},
-    {label:'PIPELINES', val:'ETL · CI/CD', up:null},
-    {label:'DEPLOY', val:'VERCEL · GITHUB PAGES', up:null},
-    {label:'AUTORIZACIÓN UE', val:'CIUDADANO ITALIANO', up:true},
-    {label:'UBICACIÓN', val:'RÍO GRANDE · TDF · RELOCACIÓN OK', up:null},
-    {label:'DISPONIBLE', val:'SÍ', up:true},
-  ];
+  const n = String(document.querySelectorAll('#proyectos .project-card').length).padStart(2, '0');
+  const items = TICKER_I18N[CUR_LANG].map(([label, val, up]) => ({label, val: val.replace('{n}', n), up}));
   const doubled = [...items, ...items];
   const el = document.getElementById('tickerInner');
   el.innerHTML = doubled.map(i => `
@@ -1408,6 +1482,30 @@ function buildTicker() {
       ${i.up === true ? '<span class="ticker-up">▲</span>' : i.up === false ? '<span class="ticker-down">▼</span>' : ''}
     </div>
   `).join('');
+}
+
+// LANGUAGE (ES / EN)
+const TITLE_I18N = { es: document.title, en: 'Claudio Butassi · Data Analyst & Business Intelligence' };
+function setLang(l, save) {
+  CUR_LANG = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+    el.innerHTML = l === 'en' ? I18N_EN[el.dataset.i18n] : el.dataset.es;
+  });
+  document.title = TITLE_I18N[l];
+  const t = document.getElementById('langToggle');
+  if (t) t.textContent = l === 'en' ? 'ES' : 'EN';
+  buildTicker();
+  if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+}
+function initLang() {
+  let l = null;
+  try { l = localStorage.getItem('lang'); } catch (e) {}
+  if (l !== 'es' && l !== 'en') l = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+  setLang(l, false);
+  const t = document.getElementById('langToggle');
+  if (t) t.addEventListener('click', () => setLang(CUR_LANG === 'en' ? 'es' : 'en', true));
 }
 
 // SCROLL REVEAL
@@ -1559,6 +1657,8 @@ function startChart() {
 
   draw();
 }
+
+initApp();
 </script>
 </body>
 </html>
