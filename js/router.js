@@ -1,0 +1,20 @@
+// Vistas independientes por hash. Se conservan los anclajes existentes.
+(function () {
+  var ROUTES = { inicio: 'home', energia: 'projects', proyectos: 'projects', metodo: 'method',
+                 experiencia: 'experience', stack: 'stack', contacto: 'contact' };
+  var views = document.querySelectorAll('[data-view]');
+  var links = document.querySelectorAll('header nav a');
+  function show() {
+    var view = ROUTES[location.hash.slice(1)] || 'home';
+    views.forEach(function (v) { v.classList.toggle('is-active', v.dataset.view === view); });
+    links.forEach(function (a) {
+      if (ROUTES[a.hash.slice(1)] === view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    document.body.dataset.current = view;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', show);
+  window.addEventListener('load', function () { window.scrollTo({ top: 0, behavior: 'instant' }); });
+  show();
+})();
