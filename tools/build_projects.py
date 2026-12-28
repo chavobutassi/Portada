@@ -5,6 +5,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from PIL import Image
 from projects_data import PROJECTS, CATS, AS_OF, t
 from method_page import build as method_page
+from experience_page import build as experience_page
 SITE = "https://cjbutassi-datar.vercel.app"
 esc = lambda s: html.escape(s, quote=True)
 
@@ -24,7 +25,7 @@ def img(key, alt, lazy=True, sizes="(max-width:760px) 100vw, 560px"):
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{esc(alt)}"{l}>')
 
 NAV = [("/#inicio", t("Home", "Inicio")), ("/projects", t("Projects", "Proyectos")), ("/method", t("Method", "Método")),
-       ("/#experiencia", t("Experience", "Experiencia")), ("/#stack", t("Stack")), ("/#contacto", t("Contact", "Contacto"))]
+       ("/experience", t("Experience", "Experiencia")), ("/experience#stack", t("Stack")), ("/#contacto", t("Contact", "Contacto"))]
 
 def page(path, title, desc, image, body, ld="", current="/projects"):
     nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u==current else ""}>{T(n)}</a>' for u, n in NAV)
@@ -154,8 +155,9 @@ def write(rel, text):
 
 write("projects/index.html", index())
 write("method/index.html", method_page(T, t, img, page, ext, PROJECTS, ROOT))
+write("experience/index.html", experience_page(T, t, page, PROJECTS, ROOT))
 for i, p in enumerate(PROJECTS): write(f"projects/{p['slug']}/index.html", detail(i, p))
-urls = ["/", "/method", "/projects"] + [f"/projects/{p['slug']}" for p in PROJECTS]
+urls = ["/", "/method", "/experience", "/projects"] + [f"/projects/{p['slug']}" for p in PROJECTS]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 print("ok", len(PROJECTS))
