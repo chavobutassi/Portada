@@ -1,8 +1,9 @@
 // Vistas independientes por hash. Se conservan los anclajes existentes.
 (function () {
-  // Projects y Method tienen ruta propia: los anclajes anteriores redirigen.
-  var MOVED = { proyectos: '/projects', energia: '/projects#energy', metodo: '/method' };
-  var ROUTES = { inicio: 'home', experiencia: 'experience', stack: 'stack', contacto: 'contact' };
+  // Projects, Method y Experience tienen ruta propia: los anclajes anteriores redirigen.
+  var MOVED = { proyectos: '/projects', energia: '/projects#energy', metodo: '/method',
+                experiencia: '/experience', stack: '/experience#stack' };
+  var ROUTES = { inicio: 'home', contacto: 'contact' };
   var views = document.querySelectorAll('[data-view]');
   var links = document.querySelectorAll('header nav a');
   function show() {
