@@ -6,6 +6,8 @@ from PIL import Image
 from projects_data import PROJECTS, CATS, AS_OF, t
 from method_page import build as method_page
 from experience_page import build as experience_page
+from contact_page import build as contact_page, not_found
+import json
 SITE = "https://cjbutassi-datar.vercel.app"
 esc = lambda s: html.escape(s, quote=True)
 
@@ -24,10 +26,19 @@ def img(key, alt, lazy=True, sizes="(max-width:760px) 100vw, 560px"):
     return (f'<img src="/assets/projects/{key}.webp" srcset="/assets/projects/{key}-560.webp 560w, /assets/projects/{key}.webp {w}w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{esc(alt)}"{l}>')
 
-NAV = [("/#inicio", t("Home", "Inicio")), ("/projects", t("Projects", "Proyectos")), ("/method", t("Method", "Método")),
-       ("/experience", t("Experience", "Experiencia")), ("/experience#stack", t("Stack")), ("/#contacto", t("Contact", "Contacto"))]
+NAV = [("/", t("Home", "Inicio")), ("/projects", t("Projects", "Proyectos")), ("/method", t("Method", "Método")),
+       ("/experience", t("Experience", "Experiencia")), ("/experience#stack", t("Stack")), ("/contact", t("Contact", "Contacto"))]
 
-def page(path, title, desc, image, body, ld="", current="/projects"):
+PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": "Claudio Butassi", "url": SITE + "/", "jobTitle": "Data Analyst | Business Intelligence",
+          "email": "mailto:claudio.butassi@gmail.com", "nationality": ["Argentina", "Italy"], "knowsLanguage": ["es", "en", "it"],
+          "knowsAbout": ["Data Analytics", "Business Intelligence", "Energy Analytics", "Operations Analytics", "SQL", "Python", "Power BI"],
+          "sameAs": ["https://www.linkedin.com/in/claudio-butassi", "https://github.com/chavobutassi"]}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Claudio Butassi", "inLanguage": ["es", "en", "it"], "publisher": {"@id": SITE + "/#person"}}
+
+def jsonld(*nodes):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [PERSON, WEBSITE, *nodes]}, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
+def page(path, title, desc, image, body, ld="", current="/projects", robots="", node=None):
     nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u==current else ""}>{T(n)}</a>' for u, n in NAV)
     url = SITE + path
     return f"""<!DOCTYPE html>
@@ -35,7 +46,7 @@ def page(path, title, desc, image, body, ld="", current="/projects"):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-es="{esc(title[1])}">{esc(title[0])}</title>
+<title data-es="{esc(title[1])}">{esc(title[0])}</title>{chr(10)+chr(60)+'meta name="robots" content="'+robots+'">' if robots else ""}
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#12161b">
@@ -45,18 +56,28 @@ def page(path, title, desc, image, body, ld="", current="/projects"):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}{image}">
+<meta property="og:image:alt" content="{esc(title[0])}">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_AR">
+<meta property="og:locale:alternate" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title[0])}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{SITE}{image}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/projects.css">
-{ld}</head>
+{ld}{jsonld(node or {"@type": "WebPage", "@id": url, "url": url, "name": title[0], "description": desc, "isPartOf": {"@id": SITE + "/#website"}, "about": {"@id": SITE + "/#person"}})}
+</head>
 <body>
 <a class="skip" href="#main">{T(t("Skip to content","Saltar al contenido"))}</a>
-<header><div class="wrap"><a class="logo" href="/#inicio">Claudio Butassi</a><nav aria-label="Main">{nav}</nav><button id="lang" type="button" aria-label="Cambiar idioma / Change language">ES</button></div></header>
+<header><div class="wrap"><a class="logo" href="/">Claudio Butassi</a><nav aria-label="Main">{nav}</nav><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button><button type="button" data-lang="it" lang="it" aria-pressed="false">IT</button></div></div></header>
 <main id="main">
 {body}
 </main>
 <footer>© 2026 Claudio Butassi · Data Analytics</footer>
+<script src="/js/i18n.js" defer></script>
 <script src="/js/projects.js" defer></script>
 </body>
 </html>
@@ -140,7 +161,7 @@ def detail(i, p):
     toc = "".join(f'<a href="#{k}">{T(n)}</a>' for k, n in SECTIONS)
     secs = "".join(f'<section id="{k}" aria-labelledby="h-{k}">{T(n,"h2").replace("<h2", f"<h2 id=\"h-{k}\"",1)}{content[k]}</section>' for k, n in SECTIONS)
     body = f"""<div class="wrap">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/#inicio">{T(t("Home","Inicio"))}</a></li><li><a href="/projects">{T(t("Projects","Proyectos"))}</a></li><li aria-current="page">{T(p['name'])}</li></ol></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">{T(t("Home","Inicio"))}</a></li><li><a href="/projects">{T(t("Projects","Proyectos"))}</a></li><li aria-current="page">{T(p['name'])}</li></ol></nav>
 <a class="back" href="/projects">← {T(t("Back to Projects","Volver a Proyectos"))}</a>
 <div class="hero"><div><p class="meta">{T(CATS[p['cat']],cls='cat')}{T(p['data'][1],cls='data '+p['data'][0])}</p>{T(p['name'],'h1')}{T(p['summary'],'p','lead')}{buttons(p,True)}</div>
 <figure>{img(p['slug'], p['name'][0]+' screenshot', lazy=False)}</figure></div>
@@ -148,16 +169,20 @@ def detail(i, p):
 <nav class="pager" aria-label="Projects"><a href="/projects/{prev['slug']}" rel="prev"><small>← {T(t("Previous","Anterior"))}</small>{T(prev['name'])}</a><a href="/projects/{nxt['slug']}" rel="next"><small>{T(t("Next","Siguiente"))} →</small>{T(nxt['name'])}</a></nav>
 </div>"""
     return page(f"/projects/{p['slug']}", t(f"{p['name'][0]} · Claudio Butassi", f"{p['name'][1]} · Claudio Butassi"),
-                p["summary"][0], f"/assets/projects/{p['slug']}-og.jpg", body)
+                p["summary"][0], f"/assets/projects/{p['slug']}-og.jpg", body,
+                node={"@type": "CreativeWork", "@id": SITE + f"/projects/{p['slug']}", "url": SITE + f"/projects/{p['slug']}", "name": p["name"][0], "description": p["summary"][0],
+                      "author": {"@id": SITE + "/#person"}, "keywords": ", ".join(p["tech"]), "image": SITE + f"/assets/projects/{p['slug']}-og.jpg"})
 
 def write(rel, text):
     f = ROOT / rel; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(text, encoding="utf-8")
 
+write("contact/index.html", contact_page(T, t, page))
+write("404.html", not_found(T, t, page))
 write("projects/index.html", index())
 write("method/index.html", method_page(T, t, img, page, ext, PROJECTS, ROOT))
 write("experience/index.html", experience_page(T, t, page, PROJECTS, ROOT))
 for i, p in enumerate(PROJECTS): write(f"projects/{p['slug']}/index.html", detail(i, p))
-urls = ["/", "/method", "/experience", "/projects"] + [f"/projects/{p['slug']}" for p in PROJECTS]
+urls = ["/", "/projects", "/method", "/experience", "/contact"] + [f"/projects/{p['slug']}" for p in PROJECTS]
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 print("ok", len(PROJECTS))

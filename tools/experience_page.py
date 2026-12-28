@@ -102,12 +102,12 @@ def build(T, t, page, PROJECTS, ROOT):
     tabs = "".join(f'<a href="#{k}" data-tab="{k}">{T(n)}</a>' for k, n, *_ in modules)
     body = (f'<div class="wrap"><div class="intro head"><div>{T(t("Experience & Tech Stack","Experiencia y stack técnico"),"h1")}'
             f'{T(t("Operational management and leadership, combined with hands-on data analytics for business intelligence, operations and energy.","Gestión operativa y liderazgo, combinados con análisis de datos aplicado a inteligencia de negocio, operaciones y energía."),"p","lead")}</div>'
-            f'<div class="actions"><a class="btn" href="/#contacto">{T(t("Contact","Contacto"))} →</a><a class="btn alt" href="/method">{T(t("Method","Método"))}</a><a class="btn alt" href="/projects">{T(t("Projects","Proyectos"))}</a></div></div>'
+            f'<div class="actions"><a class="btn" href="/contact">{T(t("Contact","Contacto"))} →</a><a class="btn alt" href="/method">{T(t("Method","Método"))}</a><a class="btn alt" href="/projects">{T(t("Projects","Proyectos"))}</a></div></div>'
             f'<nav class="modnav" aria-label="Experience sections">{tabs}</nav>')
     for i, (k, short, title, inner) in enumerate(modules):
         pager = f'<a href="#{modules[i-1][0]}">← {T(modules[i-1][1])}</a>' if i else ""
         pager += (f'<a class="next" href="#{modules[i+1][0]}">{T(modules[i+1][1])} →</a>' if i + 1 < len(modules)
-                  else f'<a class="next" href="/#contacto">{T(t("Contact","Contacto"))} →</a>')
+                  else f'<a class="next" href="/contact">{T(t("Contact","Contacto"))} →</a>')
         body += f'<section class="module" id="m-{k}" data-module="{k}" aria-labelledby="h-{k}">{T(title,"h2").replace("<h2", f"<h2 id=\"h-{k}\"",1)}{inner}<div class="modpager">{pager}</div></section>'
     body += '</div><script src="/js/method.js" defer></script><script src="/js/experience.js" defer></script>'
     return page("/experience", t("Experience & Tech Stack · Claudio Butassi", "Experiencia y stack · Claudio Butassi"),
