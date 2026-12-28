@@ -51,7 +51,7 @@
     btn.disabled = true; status('sending');
     fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.ok !== true) throw new Error(); }); })
-      .then(function () { form.reset(); fields.forEach(function (n) { form.elements[n].removeAttribute('aria-invalid'); }); status('sent'); })
+      .then(function () { form.reset(); fields.forEach(function (n) { form.elements[n].removeAttribute('aria-invalid'); }); status('sent'); if (window.va) window.va('event', { name: 'contact_sent' }); })
       .catch(function () { status('failed'); })
       .then(function () { btn.disabled = false; });
   });

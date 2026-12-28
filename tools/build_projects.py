@@ -77,6 +77,7 @@ def page(path, title, desc, image, body, ld="", current="/projects", robots="", 
 {body}
 </main>
 <footer>© 2026 Claudio Butassi · Data Analytics</footer>
+<script src="/js/analytics.js" defer></script>
 <script src="/js/i18n.js" defer></script>
 <script src="/js/projects.js" defer></script>
 </body>
