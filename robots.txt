@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cjbutassi-datar.vercel.app/sitemap.xml
