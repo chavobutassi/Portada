@@ -35,7 +35,7 @@
       var label = b.firstElementChild, code = b.closest('.viewer').querySelector('code').textContent;
       if (!navigator.clipboard) return;
       navigator.clipboard.writeText(code).then(function () {
-        var old = label.textContent; label.textContent = root.lang === 'es' ? 'Copiado' : 'Copied';
+        var old = label.textContent; label.textContent = { es: 'Copiado', it: 'Copiato' }[root.lang] || 'Copied';
         setTimeout(function () { label.textContent = old; }, 1400);
       });
     });

@@ -1,0 +1,21 @@
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.panel h2{font-size:20px;margin-bottom:14px}.panel h3{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin:14px 0 8px}
+.two-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.field{margin-bottom:14px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}.field small{font-weight:400;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid #5c6b79;border-radius:8px;color:var(--text);font:15px Inter,system-ui,sans-serif;padding:10px 12px}
+.field textarea{resize:vertical}
+.field :focus-visible{outline:2px solid var(--link);outline-offset:2px;border-color:var(--link)}
+.field [aria-invalid="true"]{border-color:#ff8f8f}
+.err{color:#ffb0b0;font-size:12.5px;margin-top:4px}
+.hp{position:absolute;left:-9999px}
+form .btn{cursor:pointer;font-family:inherit}form .btn[disabled]{opacity:.6;cursor:wait}
+.notice{border:1px solid #6b5a2a;background:rgba(200,160,60,.1);color:#f0d68a;border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+[role=status] p{margin-top:12px;font-size:14px}.info{color:var(--muted)}.ok{color:#7fe0ae}.bad{color:#ffb0b0}
+.channels{list-style:none}.channels li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.channels b{display:block;font-size:14px}.channels span{display:block;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.about dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.about dl div:last-child{border:0}.about dd{font-weight:600;text-align:right}
+@media(max-width:860px){.contact-grid,.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.two-f{grid-template-columns:minmax(0,1fr)}.panel{padding:18px 16px}}
+.intro{margin-bottom:22px}

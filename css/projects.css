@@ -1,3 +1,5 @@
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:200 900;font-display:swap;src:url(/assets/fonts/source-serif.woff2) format("woff2")}
 :root{--bg:#12161b;--panel:#181e25;--line:#27303a;--text:#eef2f5;--muted:#a9b4bf;--blue:#3d8bff;--link:#7db1ff;--teal:#4fb3a9}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px;color-scheme:dark}
 body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
@@ -12,7 +14,6 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding
 .logo{font:600 19px "Source Serif 4",Georgia,serif;text-decoration:none;color:var(--text);margin-right:auto}
 header nav{display:flex;gap:22px}header nav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:4px 0;border-bottom:2px solid transparent}
 header nav a:hover{color:#fff}header nav a[aria-current]{color:#fff;border-bottom-color:var(--blue)}
-#lang{background:transparent;color:#cfd8e0;border:1px solid var(--line);border-radius:6px;padding:5px 12px;font:600 13px Inter,sans-serif;cursor:pointer}
 footer{border-top:1px solid var(--line);color:#8b97a3;font-size:13px;text-align:center;padding:14px 0;margin-top:56px}
 
 .intro{padding-top:40px}.intro h1,.hero h1{font-size:clamp(32px,4.4vw,48px)}
@@ -82,3 +83,8 @@ footer{border-top:1px solid var(--line);color:#8b97a3;font-size:13px;text-align:
   .pager{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.in{animation:none}}
+
+/* Selector de idioma */
+.lang{display:flex;gap:2px}.lang button{background:transparent;color:#a9b4bf;border:1px solid #27303a;border-radius:6px;padding:4px 8px;min-width:34px;min-height:28px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}.lang button[aria-pressed="true"]{color:#fff;border-color:#3d8bff;background:rgba(61,139,255,.14)}.lang button:focus-visible{outline:2px solid #7db1ff;outline-offset:2px}
+@media(max-width:860px){.lang{margin-left:auto}}
+@media(max-width:380px){header .wrap{column-gap:12px;padding-left:18px;padding-right:18px}.lang button{min-width:30px;padding:4px 6px}}

@@ -24,3 +24,4 @@
   .timeline>li{grid-template-columns:minmax(0,1fr);gap:6px;padding-left:22px}.timeline>li::before{left:5px}.timeline>li::after{left:0;top:5px}.when{text-align:left}
   .pairs,.caps{grid-template-columns:minmax(0,1fr)}.card-x{padding:16px}
 }
+.caps a,.stackgrid a{display:inline-block;min-height:24px;line-height:24px}
